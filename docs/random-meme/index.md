@@ -1,18 +1,18 @@
 ---
 title: "Random Meme: A New Meme With Every Click"
 titleTemplate: false
-description: "See a random meme, then another: random memes pulled live from Lemmy meme communities, with NSFW posts filtered out. One click per meme, no sign-up, no ads."
+description: "See a random meme, then another: memes pulled live from Lemmy meme communities, NSFW filtered out. One click per meme, no sign-up, no ads."
 sidebar: false
 aside: false
 faq:
-  - q: "Where do these random memes come from?"
+  - q: "Where do these memes come from?"
     a: "From the hot listings of three Lemmy communities: memes and dankmemes on lemmy.world and memes on lemmy.ml. Your browser asks their public API directly each time you open the page."
   - q: "Are the memes safe for work?"
     a: "Posts that Lemmy marks NSFW, and every post from a community marked NSFW, are left out, as are removed and deleted posts. The rest is what people post to those communities, so a meme can still be crude or offensive."
   - q: "How do I report a meme?"
     a: "Use Report it on Lemmy under the meme to open the post, then report it there. Reporting needs a Lemmy account on any instance. The community's moderators handle reports."
-  - q: "Can I get random memes in my own app?"
-    a: "Yes. The random-memes npm package gives Node.js apps and bots the same random meme as an object with the image URL, caption, community and post link, with no API key."
+  - q: "Can I get these memes in my own app?"
+    a: "Yes. This project's npm package gives Node.js apps and bots the same random meme as an object with the image URL, caption, community and post link, with no API key."
 ---
 
 # Random meme
@@ -33,7 +33,7 @@ Lemmy is open-source, federated forum software, organized in communities much li
 
 ## What gets filtered out
 
-The page applies the same rules as the random-memes package:
+The page applies the same rules as the npm package:
 
 - **Only image posts.** The link has to end in `.jpg`, `.jpeg`, `.png`, `.gif` or `.webp`. Text posts, videos and links to other sites are skipped.
 - **No NSFW.** A post marked NSFW is skipped, and so is every post from a community marked NSFW.
@@ -44,7 +44,7 @@ What is left is what people post. Lemmy's moderators remove rule-breaking posts,
 
 If the communities do not answer, the page says so and offers a retry instead of showing an empty frame. An image that fails to load is skipped.
 
-## Random memes in your own app
+## Memes in your own app
 
 The same memes are one function call away in Node.js, with the [random-memes](https://www.npmjs.com/package/random-memes) package:
 
