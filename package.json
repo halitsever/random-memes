@@ -1,6 +1,7 @@
 {
   "author": {
-    "name": "halitsever"
+    "name": "Halit Sever",
+    "url": "https://www.halit.org"
   },
   "bin": {
     "random-memes": "src/cli.js"
