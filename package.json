@@ -58,7 +58,7 @@
   "types": "src/index.d.ts",
   "version": "4.0.0",
   "devDependencies": {
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitepress": "^1.6.4"
   },
   "overrides": {
