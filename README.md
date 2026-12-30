@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/yRSmZ6G/leo-laughing-1.png" height="80" width="80" alt="Random Memes logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Random%20Memes">
+<img src="assets/readme-banner.webp" width="100%" alt="Random Memes: random meme generator and API for Node.js"/>
 
 <p align="center">
 Random meme API for Node.js, with a CLI and TypeScript types. Fetches random meme images from Lemmy meme communities, with zero dependencies and no API key.<br>

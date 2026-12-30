@@ -29,5 +29,5 @@ random-memes is a zero-dependency npm package and CLI that returns a random meme
 - Commit subjects use Conventional Commits, in English, with no body and no trailer. Older history has emoji in subjects; new commits do not.
 - Work on a branch and open a pull request. The owner merges.
 - New text has no emoji. Code comments are short, one line where possible, and explain why.
-- README follows the owner's template. Images served from `halitsever-api.vercel.app` stay byte-for-byte; only the `title=` value of `api/repo-title` and the link around `api/issue` may be corrected.
+- README follows the owner's template. Images served from `halitsever-api.vercel.app` stay byte-for-byte; only the link around `api/issue` may be corrected. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - Version bumps, releases and npm publishing are done by the owner.
