@@ -64,7 +64,7 @@ export default defineConfig({
     const heading = pageData.frontmatter.title ?? pageData.title
     if (path.startsWith('blog/') && path !== 'blog/') {
       graph.push(
-        { '@type': 'BlogPosting', headline: heading, description: pageDescription, url, mainEntityOfPage: url, image: `${siteUrl}og.png`, inLanguage: 'en-US', datePublished: pageData.frontmatter.date, dateModified: pageData.frontmatter.date, author, publisher: author },
+        { '@type': 'BlogPosting', headline: heading, description: pageDescription, url, mainEntityOfPage: url, image: `${siteUrl}og.png`, inLanguage: 'en-US', datePublished: pageData.frontmatter.date, dateModified: pageData.frontmatter.updated ?? pageData.frontmatter.date, author, publisher: author },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [

@@ -47,7 +47,7 @@ Notes from building [random-memes](/), a random meme API for Node.js: where meme
   </li>
   <li>
     <a href="./promise-allsettled.html">Wait for all, or stop at the first failure? Promise.all and Promise.allSettled</a>
-    <p>Fail fast or collect every result, with a real run against three Lemmy sources.</p>
+    <p>Try all, allSettled, any and race with your own promises, and see which one fits.</p>
   </li>
   <li>
     <a href="./commonjs-vs-esm.html">One package, two module systems: CommonJS and ESM in Node.js</a>

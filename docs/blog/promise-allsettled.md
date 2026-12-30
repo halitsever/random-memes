@@ -1,8 +1,9 @@
 ---
-title: "Promise.all vs Promise.allSettled in JavaScript"
+title: "Promise.all vs Promise.allSettled, any and race: Try Them"
 titleTemplate: false
-description: "Promise.all rejects on the first failure; Promise.allSettled waits for every promise and reports each result. A real run with three APIs and when to use each."
+description: "Set which promise fails and when, then see what Promise.all, allSettled, any and race really return. With a comparison table, a real run and when to use each."
 date: 2026-11-28
+updated: 2026-12-30
 faq:
   - q: "What is the difference between Promise.all and Promise.allSettled?"
     a: "Promise.all fulfills with an array of values only if every promise fulfills, and rejects as soon as one rejects. Promise.allSettled always fulfills, once every promise has settled, with one status object per promise."
@@ -10,30 +11,53 @@ faq:
     a: "Not because of the promises you pass in. It fulfills with an array of objects that have status fulfilled with a value, or status rejected with a reason. It only rejects if its argument is not iterable."
   - q: "Does Promise.all cancel the other promises when one fails?"
     a: "No. JavaScript promises cannot be cancelled. The other requests keep running; Promise.all just stops waiting for them. Use an AbortSignal if you need to stop them."
+  - q: "Should I use Promise.all or Promise.allSettled?"
+    a: "Use Promise.all when you need every result, because one failure makes the rest useless. Use Promise.allSettled when the results you did get are still useful."
+  - q: "What do they return for an empty array?"
+    a: "Promise.all and Promise.allSettled fulfill with an empty array. Promise.any rejects with an AggregateError. Promise.race never settles, so an await on it waits forever."
 ---
 
 # Wait for all, or stop at the first failure? Promise.all and Promise.allSettled
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · Updated 30 December 2026</p>
 
-Both functions take a list of promises and give you one promise back. The difference is what happens when one of them fails. `Promise.all` gives up at the first rejection; `Promise.allSettled` waits for everything and tells you how each one ended. random-memes uses `allSettled` to read three Lemmy communities at once, and the example below is the same pattern with one source that cannot work.
+`Promise.all` gives up as soon as one promise fails. `Promise.allSettled` waits for all of them and tells you how each one ended. Change the three promises below and see what you get:
 
-## The behaviour, side by side
+<PromiseRunner />
 
-From [MDN's Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) and [Promise.allSettled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled) pages:
+These are real promises, run by your browser. The times are measured, so they are a little longer than the ones you picked.
 
-| | `Promise.all` | `Promise.allSettled` |
+## all, allSettled, any and race compared
+
+| | Waits for | If one fails |
 | --- | --- | --- |
-| Fulfills when | every input fulfills | every input has settled, either way |
-| Fulfills with | an array of values | an array of `{ status, value }` or `{ status, reason }` |
-| Rejects when | the first input rejects, with that reason | not because of the inputs |
-| Use it when | you need all results or none | partial results are useful |
+| `Promise.all` | all, or the first failure | rejects at once |
+| `Promise.allSettled` | all | still fulfills |
+| `Promise.any` | the first success | ignores it, unless all fail |
+| `Promise.race` | the first to finish | rejects if that one was first |
 
-Neither stops the other promises. A promise is not a running task you can cancel, so when `Promise.all` rejects, the remaining requests still finish in the background; their results are just ignored.
+`Promise.all` gives you an array of values. `Promise.allSettled` gives you an array of objects, either `{ status: "fulfilled", value }` or `{ status: "rejected", reason }`. Both keep the order of your list, whatever finishes first. MDN has the details for [all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) and [allSettled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled).
+
+None of them stops the other promises. A promise is not a running task you can cancel, so when `Promise.all` rejects, the remaining requests still finish in the background; their results are just ignored.
+
+## Get the values out of allSettled
+
+Keep the ones that worked, and look at the ones that did not:
+
+```ts
+const results = await Promise.allSettled(promises);
+
+const values = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
+const errors = results.filter((r) => r.status === "rejected").map((r) => r.reason);
+```
+
+This also works in TypeScript. We checked it with TypeScript 7.0. If an older version says that `value` does not exist, tell it the type: `filter((r): r is PromiseFulfilledResult<number> => r.status === "fulfilled")`, with your own type instead of `number`.
+
+Don't forget to look at the errors. `allSettled` never throws them, so a failure you don't check goes unnoticed.
 
 ## A run with real requests
 
-Three Lemmy listings, the third on a host that does not exist (`.invalid` is reserved and never resolves):
+random-memes reads three Lemmy communities at once. This is the same pattern: three listings, the third on a host that does not exist (`.invalid` is reserved and never resolves):
 
 ```js
 const sources = [
