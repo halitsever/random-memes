@@ -10,12 +10,12 @@ Notes from building [random-memes](/), a random meme API for Node.js: where meme
 
 <ul class="post-list">
   <li>
-    <a href="./reddit-api-key.html">Getting a Reddit API key, and the route that needs none</a>
-    <p>Reddit's approval requirement, OAuth, User-Agent rules and rate limits.</p>
+    <a href="./reddit-api-key.html">Reddit API keys: what still works and what replaces them</a>
+    <p>You can't get a new Reddit API key since 31 October 2026. What to use instead, and how to keep an existing key working until access ends in March 2027.</p>
   </li>
   <li>
-    <a href="./is-reddit-api-free.html">Is the Reddit API free?</a>
-    <p>What free access covers, what needs written approval, and the 403 without auth.</p>
+    <a href="./is-reddit-api-free.html">Is the Reddit API free, and for how long?</a>
+    <p>The Reddit API is free only for apps that already have access, and that ends in March 2027. See your own deadline, what commercial use cost, and what is left.</p>
   </li>
   <li>
     <a href="./discord-meme-bot.html">A /meme slash command for Discord with discord.js</a>

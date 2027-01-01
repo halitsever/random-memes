@@ -1,72 +1,69 @@
 ---
-title: "How to Get a Reddit API Key (and When You Don't Need One)"
+title: "Reddit API Key: No New Ones, and What to Use Instead"
 titleTemplate: false
-description: "How to get a Reddit API key today: Reddit's approval requirement, OAuth client IDs, rate limits and User-Agent rules, plus the Lemmy route that needs no key."
+description: "You can't get a new Reddit API key since 31 October 2026. What to use instead, and how to keep an existing key working until access ends in March 2027."
 date: 2026-11-28
+updated: 2027-01-01
 faq:
   - q: "How do I get a Reddit API key?"
-    a: "Reddit's Responsible Builder Policy says you must request access and get explicit approval before using its API. Once approved, your app authenticates with a registered OAuth client, which gives you a client ID and secret."
-  - q: "Can I use the Reddit API without a key?"
-    a: "Not reliably. Reddit's Data API Wiki says traffic not using OAuth or login credentials will be blocked. Unauthenticated requests to the public JSON listings return HTTP 403 from most environments."
+    a: "You can't any more. Reddit stopped taking requests for public API access on 31 October 2026. Apps for Reddit itself are built on Devvit, which needs no key, and researchers apply to a separate program."
+  - q: "Does my old Reddit API key still work?"
+    a: "Yes, if the app is registered with Reddit, until public access ends in March 2027. Apps that are not registered start to lose access on 12 January 2027."
+  - q: "Where do I find my client ID and secret?"
+    a: "At reddit.com/prefs/apps, signed in with the account that made the app. The ID is the short text under the app's name, and the secret is shown when you open the app."
   - q: "What is the Reddit API rate limit?"
-    a: "For approved free access, 100 queries per minute per OAuth client ID, averaged over a 10-minute window, according to Reddit's Data API Wiki."
+    a: "100 requests per minute for each OAuth client, averaged over 10 minutes, according to Reddit's Data API Wiki."
   - q: "Is there a meme API that needs no key?"
-    a: "The random-memes package reads Lemmy meme communities, whose public API needs no key or account. It returns a random meme's image URL, caption, community and post link."
+    a: "Yes. The random-memes package reads Lemmy communities, which need no key or account. You get the image, caption, community and link of a random meme."
 ---
 
-# Getting a Reddit API key, and the route that needs none
+# Reddit API keys: what still works and what replaces them
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · Updated 1 January 2027</p>
 
-Getting a Reddit API key used to mean creating an app at reddit.com/prefs/apps and copying its client ID. That is no longer the whole story. This post covers what Reddit's own help pages say today, what you need to send with each request, and why the random-memes package stopped using Reddit altogether. Reddit's pages were read on 28 November 2026.
+Older guides send you to reddit.com/prefs/apps to create an app and copy its ID. That no longer gets you in. Reddit took the last requests for public API access on [31 October 2026](https://data365.co/news/reddit-data-api-shutdown-bounty-deadline), and the keys that exist stop working [by March 2027](https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/).
 
-## Step 1: approval comes first
+## If you don't have a key
 
-Reddit's [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) opens with three restrictions on all access to Reddit data. The first:
+| You want | Use | Key needed |
+| --- | --- | --- |
+| A bot or mod tool | [Devvit](https://developers.reddit.com/docs/) | No |
+| A post on your website | Reddit's Embed option | No |
+| Academic research | [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) | By application |
+| Data for a product | A contract with Reddit | By contract |
+| Memes, links, discussions | [Lemmy](/blog/lemmy-api) | No |
 
-> Approval is required: You must request access and get explicit approval before accessing any Reddit data through our API, and you must agree to comply with all applicable terms.
+Don't buy a key or use somebody else's. Reddit's [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) forbids hiding who you are or why you read its data, and the key ends in March like all others.
 
-The policy also says developers of non-commercial apps "should use the Developer Platform ("Devvit") to build apps on Reddit", and that commercial use needs explicit written approval. The [Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) links a contact form for requesting access.
+## If you have a key
 
-So the first step is not a settings page. It is describing your use case to Reddit and waiting for an answer.
+1. **Register the app before 12 January 2027.** From then on Reddit removes access for apps that are not registered and did not answer its messages. Check the messages and the e-mail address of the Reddit account that owns the app.
+2. **Plan the move now.** Registering only gets you to March, and Reddit hasn't named the day. [See how many days you have](/blog/is-reddit-api-free).
+3. **Save your own data.** Settings and logs of a bot are yours. For posts and comments the rule below applies.
 
-## Step 2: an OAuth client
+Devvit apps are written in TypeScript or JavaScript and run on Reddit's servers. A Python bot built with PRAW has to be rewritten.
 
-The wiki is clear on authentication: "Clients must authenticate with a registered OAuth token. We can and will freely throttle or block unidentified Data API users." An approved app gets a client ID and secret, and exchanges them for an access token through OAuth2. Every API request then carries that token.
+## Until then: three rules for each request
 
-There is no separate "API key" in Reddit's terms. When people say Reddit API key, they mean the OAuth client ID and secret.
+These come from Reddit's [Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki), and apps that break them get throttled or blocked.
 
-## Step 3: a proper User-Agent
+**Send an OAuth token.** What people call the API key is a client ID and a secret. Your app exchanges them for a token and sends that with every request.
 
-The wiki asks for a descriptive User-Agent in this format:
+**Say who you are.** The User-Agent has to look like this:
 
 ```txt
 <platform>:<app ID>:<version string> (by /u/<reddit username>)
 ```
 
-Its example is `android:com.example.myredditapp:v1.2.3 (by /u/kemitche)`. It warns that default User-Agents such as `Python/urllib` "are drastically limited", and says plainly: "NEVER lie about your User-Agent."
+Reddit's example is `android:com.example.myredditapp:v1.2.3 (by /u/kemitche)`. Standard ones such as `Python/urllib` are slowed down a lot.
 
-## Rate limits
+**Stay under 100 requests per minute**, averaged over ten minutes. The answers carry `X-Ratelimit-Remaining` and `X-Ratelimit-Reset`, so your code can wait in time.
 
-For approved free access, the wiki gives:
+Also delete what users delete on Reddit, with title, text and links. The wiki recommends not keeping user data longer than 48 hours.
 
-| Limit | Value |
-| --- | --- |
-| Requests | 100 queries per minute per OAuth client ID |
-| Averaging window | 10 minutes, so short bursts are allowed |
-| Without OAuth | "will be blocked, and the default rate limit will not apply" |
+## If you only want memes
 
-Watch the `X-Ratelimit-Used`, `X-Ratelimit-Remaining` and `X-Ratelimit-Reset` response headers to stay under it.
-
-## Data you must delete
-
-The wiki also requires you to delete content that users delete on Reddit, including post titles, bodies and embedded URLs, and recommends deleting stored user data within 48 hours. For a meme bot that only posts a link and moves on, that is easy. For anything that caches posts, plan for it.
-
-## When you don't need one
-
-If what you want is random memes for a bot or an app, you may not need Reddit at all.
-
-random-memes used to read Reddit's public JSON listings without a key. Reddit now answers those requests with HTTP 403 in most environments, so the package's `reddit()` method is deprecated and will be removed in v5. Its replacement, `random()`, reads three [Lemmy](https://join-lemmy.org) meme communities instead. Lemmy's API is public: no key, no account, no approval.
+random-memes used to read Reddit as well. Its `random()` now reads three [Lemmy](https://join-lemmy.org) communities, without a key, an account or an approval:
 
 ```javascript
 const { random } = require("random-memes");
@@ -74,7 +71,7 @@ const { random } = require("random-memes");
 const { image, caption, category, permalink } = await random();
 ```
 
-[Building on Lemmy or Reddit: what a developer gets from each](/blog/lemmy-vs-reddit) compares the two in more detail, and the [random meme page](/random-meme/) shows the result live in your browser.
+The [random meme page](/random-meme/) shows the result live.
 
 ## FAQ
 
@@ -82,7 +79,7 @@ const { image, caption, category, permalink } = await random();
 
 ## Related
 
-- [Is the Reddit API free?](/blog/is-reddit-api-free): what "free access" covers
+- [Is the Reddit API free?](/blog/is-reddit-api-free): your deadline and the costs
 - [Lemmy API in JavaScript](/blog/lemmy-api): fetching posts with no key
+- [Reddit alternatives](/blog/reddit-alternatives): communities and APIs outside Reddit
 - [reddit() (deprecated)](/reddit): why the package moved away from Reddit
-- [Usage](/usage): install random-memes and get a meme
