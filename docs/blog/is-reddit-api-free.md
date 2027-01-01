@@ -1,59 +1,71 @@
 ---
-title: "Is the Reddit API Free? What Free Access Covers"
+title: "Is the Reddit API Free? It Closes in March 2027"
 titleTemplate: false
-description: "Is the Reddit API free? What Reddit's own pages say about free access, the 100 queries per minute limit, approval, commercial use and 403 errors."
+description: "The Reddit API is free only for apps that already have access, and that ends in March 2027. See your own deadline, what commercial use cost, and what is left."
 date: 2026-11-28
+updated: 2027-01-01
 faq:
   - q: "Is the Reddit API free?"
-    a: "Reddit's Data API Wiki describes free access with a limit of 100 queries per minute per OAuth client ID. Access requires approval first under the Responsible Builder Policy, and commercial use needs explicit written approval."
-  - q: "Can I use Reddit data commercially for free?"
-    a: "Reddit's policy says you must not sell, license, share or otherwise commercialize Reddit data without express written approval, and that commercial use needs explicit written approval. Contact Reddit for terms."
-  - q: "Why do I get HTTP 403 from Reddit's JSON endpoints?"
-    a: "Reddit's wiki says traffic not using OAuth or login credentials will be blocked. Requests to URLs like reddit.com/r/memes/hot.json without authentication return 403 from most environments."
+    a: "For apps that already have access and are not commercial, yes, up to 100 requests per minute. New apps can't get in any more, and Reddit ends public access for everyone in March 2027."
+  - q: "How much does the Reddit API cost?"
+    a: "The last public price is from July 2023: $0.24 per 1,000 calls for apps above the free limits. Reddit has no current price list. Companies agree on a price with Reddit in writing."
+  - q: "What happens on 12 January 2027?"
+    a: "Reddit starts to remove access for apps that are not registered and did not answer its messages. Registered apps go on until March."
+  - q: "Why do I get HTTP 403 from Reddit's JSON links?"
+    a: "Reddit blocks requests that come without a login or OAuth token. Another User-Agent doesn't change that."
   - q: "Can I train an AI model on Reddit data?"
-    a: "Not without approval. The Responsible Builder Policy lists using data to train machine learning or AI models among the things that require express written approval."
+    a: "Not without written approval from Reddit. Its Responsible Builder Policy names AI training explicitly."
 ---
 
-# Is the Reddit API free?
+# Is the Reddit API free, and for how long?
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · Updated 1 January 2027</p>
 
-The short answer: Reddit offers free access to its Data API, with a rate limit, after you are approved, and for non-commercial use. Commercial use and AI training need written approval. Unauthenticated requests are blocked. This post walks through each part from Reddit's own help pages, read on 28 November 2026, and from what happened to the random-memes package when Reddit started blocking it.
+Only for those who are already in, and not for long. Reddit stopped taking new requests on 31 October 2026 and will close public access to its API in March 2027. What that means for you depends on what you have today:
 
-## What "free access" means
+<RedditAccess />
 
-The [Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) says: "We enforce rate limits for those eligible for free access usage of our Data API. The limit is: 100 queries per minute (QPM) per OAuth client id." The limit is averaged over 10 minutes, so short bursts are fine.
+## The dates
 
-Free access also includes limits for chat messages: 2,000 per day per recipient and 3,000 per day in total.
+| Date | What happens |
+| --- | --- |
+| 31 October 2026 | No new requests for API access |
+| 13 November 2026 | RSS feeds end |
+| 12 January 2027 | Apps that are not registered lose access |
+| March 2027 | Public access ends for everyone |
 
-## Who is eligible
+Reddit announced this on 30 September 2026. We took the dates from the reports by [TechCrunch](https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/) and [Data365](https://data365.co/news/reddit-data-api-shutdown-bounty-deadline), a company that sells Reddit data itself. Reddit has not named a day in March. Its own [Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) did not mention the closing when we read it on 1 January 2027, so don't let that page reassure you.
 
-The [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) sets the conditions:
+## What was free
 
-- **Approval is required** before accessing any Reddit data through the API.
-- **Non-commercial developers** are pointed to Reddit's Developer Platform, Devvit, and to a ticket form if Devvit does not fit their use case.
-- **Commercial use** needs "explicit written approval".
-- **No unapproved commercialization or AI training**: you must not sell, license or share Reddit data, or use it to train machine learning or AI models, without express written approval.
+Apps that were approved and not commercial could send [100 requests per minute](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) for each OAuth client, averaged over ten minutes. That still holds for them until access ends.
 
-So free means free of charge within those limits, not open to anyone for anything.
+Free never meant open to everyone. Since November 2025, Reddit has had to approve each app first. Selling Reddit data or training AI with it has needed written approval all along.
 
-## What you get without authentication
+## What the Reddit API costs
 
-Nothing dependable. The wiki: "Traffic not using OAuth or login credentials will be blocked, and the default rate limit will not apply."
+The [only public price](https://data365.co/blog/reddit-api-pricing) is from July 2023: $0.24 per 1,000 calls, for apps above the free limits. To get a feeling for it:
 
-You can see it with one request:
+| Calls per month | At the 2023 price |
+| --- | --- |
+| 10,000 | $2.40 |
+| 1 million | $240 |
+| 50 million | $12,000 |
 
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" "https://www.reddit.com/r/memes/hot.json?limit=5"
-```
+Don't plan with these numbers. Today Reddit makes a contract with each company and publishes no prices. Websites that sell "Reddit API" access for a fixed price are other companies. They are not run by Reddit, and [Reddit's rules](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) forbid passing on its data without written approval.
 
-From the machine this post was written on, that prints `403`, with or without a custom User-Agent.
+## What is left
 
-## What that meant for random-memes
+- **Devvit**, for everything that runs inside Reddit: bots, moderation tools, games. Reddit hosts the app.
+- **Reddit for Researchers**, for academic work that is not commercial.
+- **A contract with Reddit**, for companies and AI.
+- **Another source**, if it doesn't have to be Reddit. Our list of [Reddit alternatives](/blog/reddit-alternatives) says which ones can be read without a key.
 
-random-memes originally fetched memes from subreddits through those public JSON listings, with no key. Once Reddit blocked unauthenticated traffic, the `reddit()` method started failing with HTTP 403 in most environments. Rather than ask every user to apply for Reddit API access for a meme bot, the package added `random()`, which reads [Lemmy](https://join-lemmy.org) meme communities instead, and deprecated `reddit()`. It will be removed in v5.
+Reddit's [migration program](https://support.reddithelp.com/hc/en-us/articles/47822311698452-Reddit-Developer-Platform-App-Migration-Program-2026-Terms), which paid some developers $1,000 for moving an app to Devvit, ended on 31 December 2026.
 
-Lemmy's API is public and needs no key, so this works with no setup:
+## What we did
+
+The random-memes package used to read subreddits through the public .json links. When Reddit began to answer them with 403, we moved to [Lemmy](https://join-lemmy.org), whose API is open and needs no key:
 
 ```javascript
 const { random } = require("random-memes");
@@ -62,16 +74,7 @@ const meme = await random();
 // { image, category, caption, permalink }
 ```
 
-## If you still need Reddit
-
-If your project needs Reddit data specifically:
-
-1. Read the Responsible Builder Policy and check whether Devvit fits your use case.
-2. Request access through the form linked from the Data API Wiki.
-3. Once approved, authenticate with OAuth and send a User-Agent in Reddit's format.
-4. Stay under 100 queries per minute and delete content users delete.
-
-[How to get a Reddit API key](/blog/reddit-api-key) covers those steps in more detail.
+The old `reddit()` method is deprecated and will be removed in v5.
 
 ## FAQ
 
@@ -79,8 +82,7 @@ If your project needs Reddit data specifically:
 
 ## Related
 
-- [How to get a Reddit API key](/blog/reddit-api-key): approval, OAuth and User-Agent
+- [Reddit API key](/blog/reddit-api-key): what you can still do with the one you have
 - [Building on Lemmy or Reddit: what a developer gets from each](/blog/lemmy-vs-reddit): what changes when you switch
+- [Lemmy API in JavaScript](/blog/lemmy-api): fetching posts with no key
 - [Random meme](/random-meme/): Lemmy memes, live in the browser
-- [reddit() (deprecated)](/reddit): the old method and how to migrate
-- [Reddit alternatives](/blog/reddit-alternatives): communities and APIs outside Reddit

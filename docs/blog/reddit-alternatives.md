@@ -51,7 +51,7 @@ Lemmy is federated: you create an account on one server, such as lemmy.world or 
 
 ## For developers: reading posts without a key
 
-Reddit asks developers to request access and authenticate with OAuth ([how to get a Reddit API key](/blog/reddit-api-key)). An anonymous request to `https://www.reddit.com/r/memes/hot.json?limit=1` answered HTTP 403 on 28 November 2026, which is the same answer that made random-memes deprecate its `reddit()` function.
+Reddit no longer gives out API access, and the access that exists [ends in March 2027](/blog/is-reddit-api-free). An anonymous request to `https://www.reddit.com/r/memes/hot.json?limit=1` answered HTTP 403 on 28 November 2026, which is the same answer that made random-memes deprecate its `reddit()` function.
 
 The fediverse options answered the equivalent request without credentials, each with a descriptive `User-Agent` header:
 

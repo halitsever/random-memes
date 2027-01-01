@@ -18,7 +18,7 @@ const jsonLd = {
 
 const author = { '@type': 'Person', name: 'Halit Sever', url: 'https://halit.org' }
 const blog: [string, string][] = [
-  ['reddit-api-key', 'Get a Reddit API key'],
+  ['reddit-api-key', 'Reddit API keys'],
   ['is-reddit-api-free', 'Is the Reddit API free?'],
   ['discord-meme-bot', 'Discord meme bot'],
   ['lemmy-vs-reddit', 'Lemmy vs Reddit'],

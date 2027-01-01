@@ -14,8 +14,8 @@ Install with `npm install random-memes` (Node.js 20 or newer). Call `await rando
 
 ## Blog
 
-- [How to get a Reddit API key](https://projects.halit.org/random-memes/blog/reddit-api-key.html): approval, OAuth, User-Agent and rate limits
-- [Is the Reddit API free?](https://projects.halit.org/random-memes/blog/is-reddit-api-free.html): free access, commercial use and 403 without auth
+- [Reddit API keys](https://projects.halit.org/random-memes/blog/reddit-api-key.html): no new keys since 31 October 2026, what replaces them, and the rules for existing ones until March 2027
+- [Is the Reddit API free?](https://projects.halit.org/random-memes/blog/is-reddit-api-free.html): public access closes in March 2027, with a deadline finder, the 2023 price and the options left
 - [Build a Discord meme bot](https://projects.halit.org/random-memes/blog/discord-meme-bot.html): a /meme slash command with discord.js
 - [Lemmy vs Reddit for developers](https://projects.halit.org/random-memes/blog/lemmy-vs-reddit.html): access, limits, federation and data rules
 - [Lemmy API in JavaScript](https://projects.halit.org/random-memes/blog/lemmy-api.html): /api/v3/post/list, fields and paging

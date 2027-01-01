@@ -27,14 +27,14 @@ The random-memes package fetched memes from Reddit for years. Today its main fun
 | Who runs it | Reddit, Inc. | anyone; each server is an instance |
 | Software | proprietary | open source, AGPL-3.0, written in Rust |
 | Read public posts without auth | blocked (HTTP 403) | yes |
-| Access process | request and approval, then OAuth | none for reading |
+| Access process | closed to new apps, ends in March 2027 | none for reading |
 | Documented free limit | 100 queries per minute per OAuth client | set by each instance |
 | Communities | subreddits | communities, followed across instances |
 | Browser (CORS) access | n/a without auth | allowed on lemmy.world and lemmy.ml |
 
 ## Access
 
-**Reddit.** Its [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) requires you to "request access and get explicit approval before accessing any Reddit data through our API." Once approved, requests go through OAuth with a descriptive User-Agent. Without OAuth, the Data API Wiki says traffic "will be blocked". [How to get a Reddit API key](/blog/reddit-api-key) has the steps.
+**Reddit.** New apps can't get access any more. Reddit stopped taking requests on 31 October 2026 and ends public API access [in March 2027](/blog/is-reddit-api-free). Until then, approved apps send an OAuth token and a descriptive User-Agent. Without one, the Data API Wiki says traffic "will be blocked". [Reddit API keys](/blog/reddit-api-key) has the details.
 
 **Lemmy.** Public reads need nothing. This is the request random-memes makes, and it works from `curl` with no headers at all:
 
@@ -69,7 +69,7 @@ Lemmy has no central developer terms; each instance publishes its own rules. Pos
 
 ## Trade-offs
 
-Lemmy is not a drop-in Reddit. It has far fewer users, so a niche subreddit may have no equivalent community, and an instance can go down or change its rules. For a meme bot or a demo, those trade-offs are small next to an approval process. For research that needs Reddit's own data, there is no substitute for applying.
+Lemmy is not a drop-in Reddit. It has far fewer users, so a niche subreddit may have no equivalent community, and an instance can go down or change its rules. For a meme bot or a demo, those trade-offs are small, now that Reddit is closing its API. For research that needs Reddit's own data, there is no substitute for its researcher program.
 
 ## Try it
 

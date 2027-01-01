@@ -3,6 +3,7 @@ title: "JavaScript Fetch Timeout: Set One, and the Defaults"
 titleTemplate: false
 description: "JavaScript fetch has no timeout option. Write a helper with a time limit, retries and a Cancel button, and see how long Chrome and Node.js wait by default."
 date: 2026-11-28
+updated: 2027-01-01
 faq:
   - q: "What is the default timeout for fetch in JavaScript?"
     a: "The Fetch standard defines none. In our test Chrome 159 was still waiting after 15 minutes for a server that had accepted the connection. Node.js gave up after about 300 seconds."
