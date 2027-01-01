@@ -26,7 +26,7 @@ Install with `npm install random-memes` (Node.js 20 or newer). Call `await rando
 - [Promise.all vs Promise.allSettled](https://projects.halit.org/random-memes/blog/promise-allsettled.html): try Promise.all, allSettled, any and race with your own promises, with a comparison table and a real run
 - [CommonJS vs ESM](https://projects.halit.org/random-memes/blog/commonjs-vs-esm.html): named exports, cjs-module-lexer and require(esm)
 - [Mock fetch with node:test](https://projects.halit.org/random-memes/blog/node-test-runner-mock-fetch.html): mocking fetch and Date with node:test
-- [JavaScript fetch timeout](https://projects.halit.org/random-memes/blog/javascript-fetch-timeout.html): AbortSignal.timeout, error names and Node defaults
+- [JavaScript fetch timeout](https://projects.halit.org/random-memes/blog/javascript-fetch-timeout.html): code writer for a time limit, retries and cancel, error names, measured defaults of Chrome 159 and Node.js 26
 - [User-Agent in fetch](https://projects.halit.org/random-memes/blog/fetch-user-agent.html): forbidden or not, Chrome vs Node, what to send
 
 ## Optional

@@ -59,7 +59,7 @@ Notes from building [random-memes](/), a random meme API for Node.js: where meme
   </li>
   <li>
     <a href="./javascript-fetch-timeout.html">Giving fetch a deadline: timeouts with AbortSignal</a>
-    <p>AbortSignal.timeout, TimeoutError vs AbortError, combined signals and Node's defaults.</p>
+    <p>Write a fetch helper with a time limit, retries and a Cancel button, and see how long Chrome and Node.js wait by default.</p>
   </li>
   <li>
     <a href="./fetch-user-agent.html">Can you set the User-Agent header with fetch?</a>

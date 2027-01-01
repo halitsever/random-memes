@@ -1,11 +1,11 @@
 ---
-title: "JavaScript fetch Timeout With AbortSignal.timeout()"
+title: "JavaScript Fetch Timeout: Set One, and the Defaults"
 titleTemplate: false
-description: "fetch has no timeout option. Set one with AbortSignal.timeout(), tell a TimeoutError from an AbortError, combine signals and know Node's 300-second defaults."
+description: "JavaScript fetch has no timeout option. Write a helper with a time limit, retries and a Cancel button, and see how long Chrome and Node.js wait by default."
 date: 2026-11-28
 faq:
   - q: "What is the default timeout for fetch in JavaScript?"
-    a: "The Fetch standard defines none, so browsers have no fetch-specific limit. Node.js fetch uses undici, whose client defaults are 300 seconds for headers and 300 seconds between body chunks."
+    a: "The Fetch standard defines none. In our test Chrome 159 was still waiting after 15 minutes for a server that had accepted the connection. Node.js gave up after about 300 seconds."
   - q: "How do I set a timeout on fetch?"
     a: "Pass signal: AbortSignal.timeout(ms). If the time runs out, fetch rejects with a DOMException named TimeoutError."
   - q: "How do I combine a timeout with a cancel button?"
@@ -14,9 +14,13 @@ faq:
 
 # Giving fetch a deadline: timeouts with AbortSignal
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · Updated 1 January 2027</p>
 
-`fetch` has no `timeout` option. A request to a server that accepts the connection and then never answers can hang for minutes. The fix is one argument, `signal: AbortSignal.timeout(ms)`, and it is what random-memes passes on every request to Lemmy. This post shows it running, the errors you get, and the defaults you live with if you skip it.
+`fetch` has no `timeout` option. A request to a server that accepts the connection and then never answers can hang for minutes. The fix is one argument, `signal: AbortSignal.timeout(ms)`, and it is what random-memes passes on every request to Lemmy. Pick your limits and copy the code:
+
+<FetchTimeout />
+
+We ran this helper with no retry and with one, with and without the Cancel button, against a local server that was fast, silent, stuck halfway, failing or down. The rest of the post shows the errors you get and the defaults you live with if you set nothing.
 
 ## The one-liner
 
@@ -83,7 +87,7 @@ So the error name tells you why the request stopped:
 | --- | --- |
 | `TimeoutError` | an `AbortSignal.timeout()` ran out |
 | `AbortError` | something called `controller.abort()` |
-| `TypeError` | a network failure such as DNS or a refused connection, with details in `error.cause` |
+| `TypeError` | a network failure such as DNS, a refused connection or one of Node's own limits, with details in `error.cause` |
 
 [MDN's AbortSignal.timeout page](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static) documents the same split, so code like this works in browsers too:
 
@@ -103,9 +107,21 @@ The signal stays attached while you read the response. If headers arrive in time
 
 ## Defaults when you set nothing
 
-- **The Fetch standard** defines no timeout.
-- **Browsers** have no fetch-specific limit; how long a request waits depends on the browser's networking code.
-- **Node.js** implements `fetch` with [undici](https://github.com/nodejs/undici). Its client defaults are `headersTimeout: 300e3` and `bodyTimeout: 300e3`: five minutes to receive the headers, and five minutes between body chunks.
+The Fetch standard defines no timeout, so each program decides. Many pages say that Chrome gives up after 300 seconds. We measured it on 1 January 2027, on a Mac, with a plain `fetch(url)`:
+
+| What the server does | Chrome 159 | Node.js 26 |
+| --- | --- | --- |
+| Cannot be reached | 75 s | 11 s |
+| Connects, never answers | over 15 min | 302 s |
+| Starts the body, then stops | over 15 min | 302 s |
+
+Once the connection stood, Chrome was still waiting when we stopped the test after 15 minutes. It was a local server over HTTP/1.1. A proxy, a phone network or the server itself often cuts an idle connection sooner, and the 75 seconds may differ on other systems.
+
+Node.js implements `fetch` with [undici](https://github.com/nodejs/undici), and the numbers match [its defaults](https://github.com/nodejs/undici/blob/main/docs/docs/api/Client.md): 10 seconds to connect, 300 seconds for the headers and 300 seconds between body chunks. The error is a `TypeError`, not a `TimeoutError`, and the reason is in `error.cause.code`:
+
+- `UND_ERR_CONNECT_TIMEOUT`: no connection
+- `UND_ERR_HEADERS_TIMEOUT`: connected, but no answer
+- `UND_ERR_BODY_TIMEOUT`: the answer stopped halfway
 
 Five minutes is far longer than a user, a bot command or a serverless function will wait. Set your own.
 
